@@ -8,10 +8,11 @@
 
 # Basic Site Settings
 locale                   : "en-US"
+title_separator          : "·"
 site_theme               : "default" # The available themes options are "default", "air", "sunrise", "mint", "dirt" and "contrast"
 title : "Pengyu Luo"
 name : &name "Pengyu Luo"
-description : &description "Personal academic website of Pengyu Luo"
+description : &description "Pengyu Luo | Efficient sampling for language and diffusion models"
 url : "https://pyuluo.github.io"
 baseurl : ""
 repository : "PyuLuo/PyuLuo.github.io"
@@ -36,7 +37,7 @@ author:
   # Academic websites
   academia         :
   arxiv            :
-  googlescholar    :
+  googlescholar    : "https://scholar.google.com/citations?user=bD6YHIYAAAAJ&hl=en"
   inspire-hep      :
   impactstory      :
   orcid            :
@@ -144,7 +145,7 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 : og-image.png   # Social media default site image (lives in /images/)
+og_image                 : PengyuLuo_Profile.png   # Social media default site image (lives in /images/)
 og_description           :  # Social media default site image description
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
@@ -167,6 +168,36 @@ include:
   - _pages
   - files
 exclude:
+  # Keep the original AcademicPages demo content out of the public site.
+  - _pages/archive-layout-with-content.md
+  - _pages/category-archive.html
+  - _pages/collection-archive.html
+  - _pages/markdown.md
+  - _pages/non-menu-page.md
+  - _pages/page-archive.html
+  - _pages/portfolio.html
+  - _pages/tag-archive.html
+  - _pages/talkmap.html
+  - _pages/talks.html
+  - _pages/year-archive.html
+  - _portfolio/portfolio-1.md
+  - _portfolio/portfolio-2.html
+  - _posts/2012-08-14-blog-post-1.md
+  - _posts/2013-08-14-blog-post-2.md
+  - _posts/2014-08-14-blog-post-3.md
+  - _posts/2015-08-14-blog-post-4.md
+  - _posts/2199-01-01-future-post.md
+  - _publications/2009-10-01-paper-title-number-1.md
+  - _publications/2010-10-01-paper-title-number-2.md
+  - _publications/2015-10-01-paper-title-number-3.md
+  - _publications/2024-02-17-paper-title-number-4.md
+  - _publications/2025-06-08-paper-title-number-5.md
+  - _talks/2012-03-01-talk-1.md
+  - _talks/2013-03-01-tutorial-1.md
+  - _talks/2014-02-01-talk-2.md
+  - _talks/2014-03-01-talk-3.md
+  - _teaching/2014-spring-teaching-1.md
+  - _teaching/2015-spring-teaching-2.md
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache

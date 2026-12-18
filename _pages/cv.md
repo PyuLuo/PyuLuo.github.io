@@ -1,64 +1,38 @@
 ---
-layout: archive
-title: "CV"
+layout: scholar
+title: "Curriculum Vitae"
 permalink: /cv/
-author_profile: true
 redirect_from:
   - /resume
 ---
 
-{% include base_path %}
-
-Education
-======
-* Ph.D in Version Control Theory, GitHub University, 2018 (expected)
-* M.S. in Jekyll, GitHub University, 2014
-* B.S. in GitHub, GitHub University, 2012
-
-Work experience
-======
-* Spring 2024: Academic Pages Collaborator
-  * GitHub University
-  * Duties includes: Updates and improvements to template
-  * Supervisor: The Users
-
-* Fall 2015: Research Assistant
-  * GitHub University
-  * Duties included: Merging pull requests
-  * Supervisor: Professor Hub
-
-* Summer 2015: Research Assistant
-  * GitHub University
-  * Duties included: Tagging issues
-  * Supervisor: Professor Git
-  
-Skills
-======
-* Skill 1
-* Skill 2
-  * Sub-skill 2.1
-  * Sub-skill 2.2
-  * Sub-skill 2.3
-* Skill 3
-
-Publications
-======
-  <ul>{% for post in site.publications reversed %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
-  
-Talks
-======
-  <ul>{% for post in site.talks reversed %}
-    {% include archive-single-talk-cv.html  %}
-  {% endfor %}</ul>
-  
-Teaching
-======
-  <ul>{% for post in site.teaching reversed %}
-    {% include archive-single-cv.html %}
-  {% endfor %}</ul>
-  
-Service and leadership
-======
-* Currently signed in to 43 different slack teams
+<div class="cv">
+  <header>
+    <div class="entry"><h1>Pengyu Luo</h1><button type="button" onclick="window.print()">Print / Save PDF</button></div>
+    {% include scholar-contact.html %}
+  </header>
+  <section>
+    <h2>Education</h2>
+    {% include scholar-education.html %}
+  </section>
+  <section>
+    <h2>Research Experience</h2>
+    {% include scholar-research.html %}
+  </section>
+  <section>
+    <h2>Papers and Manuscripts</h2>
+    {% include scholar-papers.html %}
+  </section>
+  <section>
+    <h2>Work in Progress</h2>
+    {% include scholar-projects.html %}
+  </section>
+  <section>
+    <h2>Teaching</h2>
+    {% include scholar-teaching.html details=true %}
+  </section>
+  <section>
+    <h2>Technical Skills</h2>
+    <p>Python, R, C++, PyTorch, Hugging Face Transformers, LaTeX</p>
+  </section>
+</div>

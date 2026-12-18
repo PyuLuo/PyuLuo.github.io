@@ -1,0 +1,42 @@
+---
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include seo.html %}
+  <link rel="icon" href="{{ site.baseurl }}/images/favicon.svg">
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/css/scholar.css">
+  <script>
+    try {
+      const preference = localStorage.getItem("theme");
+      if (preference === "dark" || preference === "light") document.documentElement.dataset.theme = preference;
+    } catch (error) {}
+  </script>
+</head>
+<body>
+  <nav aria-label="Main">
+    <a href="{{ site.baseurl }}/"{% if page.url == "/" %} aria-current="page"{% endif %}>About</a>
+    {% for link in site.data.navigation.main %}
+    <a href="{{ site.baseurl }}{{ link.url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
+    {% endfor %}
+    <button id="mode" type="button" aria-label="Switch color theme" title="Switch color theme">◐</button>
+  </nav>
+  <main>
+    {{ content }}
+  </main>
+  <footer>
+    <a href="{{ site.baseurl }}/">{{ site.author.name }}</a>
+    <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+  </footer>
+  <script>
+    document.getElementById("mode").addEventListener("click", function () {
+      const root = document.documentElement;
+      const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      root.dataset.theme = dark ? "light" : "dark";
+      try { localStorage.setItem("theme", root.dataset.theme); } catch (error) {}
+    });
+  </script>
+</body>
+</html>
