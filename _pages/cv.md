@@ -8,7 +8,7 @@ redirect_from:
 
 <div class="cv">
   <header>
-    <div class="entry"><h1>Pengyu Luo</h1><a href="{{ site.baseurl }}/files/Pengyu_Luo_CV.pdf" type="application/pdf">CV (PDF)</a></div>
+    <h1>Pengyu Luo</h1>
     {% include scholar-contact.html %}
   </header>
   <section>

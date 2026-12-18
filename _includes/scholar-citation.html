@@ -1,0 +1,4 @@
+{% assign paper_link = include.item.url | default: include.item.pdf %}
+<h3>{% if paper_link %}<a href="{{ paper_link }}">{{ include.item.title | escape }}</a>{% else %}{{ include.item.title | escape }}{% endif %}</h3>
+{% if include.item.authors %}<p class="authors">{{ include.item.authors | escape | replace: 'Pengyu Luo', '<strong>Pengyu Luo</strong>' }}</p>{% endif %}
+<p class="source">{{ include.item.status }}{% if include.item.pdf %} <a href="{{ include.item.pdf }}" aria-label="PDF of {{ include.item.title | escape }}">PDF</a>{% endif %}</p>

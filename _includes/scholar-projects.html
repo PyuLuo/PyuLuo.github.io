@@ -1,4 +1,9 @@
 <ul class="projects">
-  <li>Discretization Error Correction for Diffusion Sampling</li>
-  <li>Positive and Negative Transfer in Class-Conditional Diffusion Models</li>
+  {% for area in site.data.research %}
+  {% for project in area.projects %}
+  {% unless project.pdf %}
+  <li><a href="{{ site.baseurl }}/research/#{{ project.id }}">{{ project.title | escape }}</a></li>
+  {% endunless %}
+  {% endfor %}
+  {% endfor %}
 </ul>

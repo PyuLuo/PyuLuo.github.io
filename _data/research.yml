@@ -1,0 +1,64 @@
+- title: Diffusion Sampling Theory and Algorithms
+  id: diffusion
+  dates: Dec 2025 – present
+  supervision: "Advisor: Yisha Yao (Columbia University)"
+  projects:
+    - id: guidance
+      title: Guidance-Induced Activation of Score Estimation Errors in Diffusion Models
+      authors: Pengyu Luo, Yisha Yao, Bolun Li
+      status: arXiv preprint, 2026
+      url: https://arxiv.org/abs/2611.28451
+      pdf: https://arxiv.org/pdf/2611.28451
+      topic: Classifier-free guidance
+      contribution: >-
+        I showed that weighted-solenoidal score errors can leave the conditional or unconditional distribution unchanged yet alter the distribution under classifier-free guidance. I derived a criterion for when this activation vanishes and a measure of its strength.
+      cv_result: For a class of finite Gaussian mixtures, I proved that activated errors asymptotically dominate the endpoint KL divergence under strong guidance.
+      detail: >-
+        Using ODE characteristics and the Feynman–Kac formula for SDEs, I derived identities for the KL divergence at the end of sampling. For a class of finite Gaussian mixtures, I proved that the contribution from activated errors asymptotically dominates this divergence as guidance grows stronger.
+      evidence: >-
+        I tested the mechanism on Gaussian and Gamma mixtures. In qualitative comparisons on CIFAR-10, filtering score errors helped preserve object structure under strong guidance.
+    - id: corrected-ddpm
+      title: Discretization Error Correction for Diffusion Sampling
+      authors: Yisha Yao, Pengyu Luo
+      status: Manuscript in preparation
+      topic: Corrected DDPM sampling
+      contribution: >-
+        I evaluated a correction to the DDPM update in high-dimensional Gaussian mixtures. Over the range of step counts I tested, the KL divergence between the true and simulated path distributions decayed approximately as 1/N³ for the corrected sampler and 1/N for standard DDPM, where N is the number of sampling steps.
+      cv_result: On CIFAR-10 at 50 sampling steps, the correction reduced FID from 56.00 to 18.59, using 99 model evaluations versus 50 for standard DDPM.
+      evidence: >-
+        On CIFAR-10, the corrected sampler achieved a Fréchet Inception Distance (FID) of 18.59 at 50 sampling steps, compared with 56.00 for standard DDPM and 19.46 for DDIM. At this step count, the corrected sampler used 99 model evaluations and standard DDPM used 50.
+    - id: transfer
+      title: Positive and Negative Transfer in Class-Conditional Diffusion Models
+      status: Manuscript in preparation
+
+- title: Efficient Inference and Speculative Decoding
+  id: inference
+  dates: Mar 2026 – present
+  supervision: "Advisors: Pan Zhou (Singapore Management University) and Xiaojie Jin (Beijing Jiaotong University)"
+  projects:
+    - id: sms-lp1
+      title: "Shaping What to Verify: Realizable Multi-Path Speculative Decoding"
+      authors: Pengyu Luo, Xiaojie Jin, Yunchao Wei, Pan Zhou
+      status: Manuscript
+      pdf: https://openreview.net/pdf?id=UL6sPWpM1z
+      topic: Multi-path verification
+      contribution: >-
+        I developed Sequential Martingale Selection (SMS) to choose among draft continuations while preserving the target model’s output distribution. I showed that block efficiency equals the total probability mass retained during verification and proved that block verification and hierarchical speculative decoding follow the same verification law.
+      detail: >-
+        I modeled the change in proposal probabilities induced by selection as a bounded density martingale. I proved that SMS can realize the selection rule exactly with a finite number of drafts and achieve at least half of the optimal improvement over single-path verification.
+      evidence: >-
+        My closed-form algorithm, SMS-LP1, runs in linear time in the vocabulary size and requires no retraining or additional target model evaluations. With six drafts, it improved average end-to-end throughput by 18.5% over tokenwise verification and 13.4% over greedy block verification across seven drafting configurations.
+      cv_result: With six drafts, SMS-LP1 improved average throughput by 18.5% over tokenwise verification across seven drafting configurations.
+    - id: pc-vot
+      title: "PC-VOT: Prefix-Coupled Verifier-Induced Optimal Transport for Draft Training"
+      authors: Xiandong Zou, Pengyu Luo, Yuchen Li, Gustavo Alonso, Pan Zhou
+      status: Manuscript
+      pdf: https://openreview.net/pdf?id=V295SYnVAe
+      topic: Diffusion drafter training
+      contribution: >-
+        I proposed incorporating the verifier’s acceptance rule into an optimal transport objective for training diffusion drafters. I derived a lower bound on the expected length of the accepted prefix in terms of the training loss.
+      detail: >-
+        PC-VOT measures the transport cost from a draft prediction to the feasible set defined by the verifier. It couples successive positions because a later token can extend the accepted prefix only if the preceding tokens have been accepted.
+      cv_result: Across seven benchmarks, PC-VOT improved average decoding speedup by 16.2% over DFlash.
+      evidence: >-
+        Across seven benchmarks with Qwen3 and Gemma 4 targets, PC-VOT improved average decoding speedup by 16.2% and accepted length by 16.7% over DFlash. The corresponding gains over D-PACE were 5.2% and 5.3%.

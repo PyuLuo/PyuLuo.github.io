@@ -1,18 +1,9 @@
+{% for area in site.data.research %}
+{% for project in area.projects %}
+{% if project.pdf %}
 <article class="paper">
-  <h3><a href="https://arxiv.org/abs/2611.28451">Guidance-Induced Activation of Score Estimation Errors in Diffusion Models</a></h3>
-  <p class="authors"><strong>Pengyu Luo</strong>, Yisha Yao, Bolun Li</p>
-  <p class="source">arXiv preprint, 2026 <a href="https://arxiv.org/pdf/2611.28451">PDF</a></p>
-  {% if include.details %}<p>We show how classifier-free guidance can turn score errors that leave the conditional or unconditional distribution unchanged into errors that alter the guided distribution. We derive a criterion for when this happens and study the effect in mixture models and on CIFAR-10.</p>{% endif %}
+  {% include scholar-citation.html item=project %}
 </article>
-<article class="paper">
-  <h3><a href="https://openreview.net/pdf?id=UL6sPWpM1z">Shaping What to Verify: Realizable Multi-Path Speculative Decoding</a></h3>
-  <p class="authors"><strong>Pengyu Luo</strong>, Xiaojie Jin, Yunchao Wei, Pan Zhou</p>
-  <p class="source">Manuscript <a href="https://openreview.net/pdf?id=UL6sPWpM1z">PDF</a></p>
-  {% if include.details %}<p>We develop a rule for selecting among candidate continuations while preserving the target model’s distribution. With six candidates, SMS-LP1 improved average end-to-end throughput by 18.5% over tokenwise verification across seven drafting configurations.</p>{% endif %}
-</article>
-<article class="paper">
-  <h3><a href="https://openreview.net/pdf?id=V295SYnVAe">PC-VOT: Prefix-Coupled Verifier-Induced Optimal Transport for Draft Training</a></h3>
-  <p class="authors">Xiandong Zou, <strong>Pengyu Luo</strong>, Yuchen Li, Gustavo Alonso, Pan Zhou</p>
-  <p class="source">Manuscript <a href="https://openreview.net/pdf?id=V295SYnVAe">PDF</a></p>
-  {% if include.details %}<p>We train diffusion drafters using an optimal transport objective that accounts for the verifier’s acceptance rule. We derive a lower bound on the expected length of the accepted prefix in terms of the training loss.</p>{% endif %}
-</article>
+{% endif %}
+{% endfor %}
+{% endfor %}

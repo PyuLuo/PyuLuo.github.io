@@ -81,6 +81,10 @@ article p { margin-top: 4px; }
 .authors strong { font-weight: 600; }
 .source { font-size: .88rem; margin-top: 2px; }
 .source a { margin-left: 10px; }
+.research-area > .byline { margin-top: 9px; }
+.research-area article { scroll-margin-top: 24px; }
+.research-area article + article { margin-top: 32px; }
+.research-area .source ~ p { max-width: 78ch; margin-top: 10px; }
 .projects { padding-left: 1.2em; }
 .projects li + li { margin-top: 8px; }
 .cv .contact { margin-top: 8px; }

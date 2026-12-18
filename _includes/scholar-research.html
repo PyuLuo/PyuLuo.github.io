@@ -1,10 +1,30 @@
+{% for area in site.data.research %}
+{% if include.full %}
+<section class="research-area" id="{{ area.id }}">
+  <div class="section-heading entry"><h2>{{ area.title }}</h2><span>{{ area.dates }}</span></div>
+  <p class="byline">{{ area.supervision }}</p>
+  {% for project in area.projects %}
+  <article class="paper" id="{{ project.id }}">
+    {% include scholar-citation.html item=project %}
+    {% if project.contribution %}
+    <p>{{ project.contribution }}</p>
+    {% if project.detail %}<p>{{ project.detail }}</p>{% endif %}
+    <p>{{ project.evidence }}</p>
+    {% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% else %}
 <article>
-  <div class="entry"><h3>Efficient Inference and Speculative Decoding</h3><span>Mar 2026 – present</span></div>
-  <p class="byline">Advisors: Pan Zhou (Singapore Management University) and Xiaojie Jin (Beijing Jiaotong University)</p>
-  <p>I developed SMS-LP1, a method for selecting a draft continuation to verify without retraining the model or running extra target model evaluations. For PC-VOT, I proposed incorporating the verifier’s acceptance rule into draft training and proved a bound on the expected number of accepted tokens.</p>
+  <div class="entry"><h3>{{ area.title }}</h3><span>{{ area.dates }}</span></div>
+  <p class="byline">{{ area.supervision }}</p>
+  <ul class="projects">
+    {% for project in area.projects %}
+    {% if project.contribution %}
+    <li><a href="{{ site.baseurl }}/research/#{{ project.id }}"><strong>{{ project.topic }}</strong></a>. {{ project.contribution }}{% if project.cv_result %} {{ project.cv_result }}{% endif %}</li>
+    {% endif %}
+    {% endfor %}
+  </ul>
 </article>
-<article>
-  <div class="entry"><h3>Diffusion Sampling Theory and Algorithms</h3><span>Dec 2025 – present</span></div>
-  <p class="byline">Advisor: Yisha Yao (Columbia University)</p>
-  <p>I study when classifier-free guidance makes score errors visible in the output distribution. I also evaluate a correction to the DDPM sampling update using pathwise KL divergence on Gaussian mixtures and image quality metrics on CIFAR-10.</p>
-</article>
+{% endif %}
+{% endfor %}

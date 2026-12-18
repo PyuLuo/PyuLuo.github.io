@@ -7,7 +7,7 @@ redirect_from:
   - /about.html
 ---
 
-I am a master's student in Statistics at Columbia University. [CV (PDF)]({{ site.baseurl }}/files/Pengyu_Luo_CV.pdf)
+I am a master's student in Statistics at Columbia University.
 
 My research focuses on **efficient sampling and inference for generative models**, particularly diffusion models and large language models. I am interested in both the theoretical foundations and practical acceleration of generative sampling algorithms.
 
